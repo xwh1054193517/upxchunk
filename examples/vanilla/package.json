@@ -1,0 +1,16 @@
+{
+  "name": "vanilla-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@upxchunk/core": "workspace:*",
+    "@upxchunk/adapter-http": "workspace:*",
+    "@upxchunk/persistence-indexeddb": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
