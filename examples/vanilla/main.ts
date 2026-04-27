@@ -1,7 +1,7 @@
 import { createUploader } from '@upxchunk/core';
 import { createHttpAdapter } from '@upxchunk/adapter-http';
 import { createIndexedDbTaskPersistence } from '@upxchunk/persistence-indexeddb';
-
+import { createWorkerFingerprintResolver } from '@upxchunk/fingerprint-worker';
 const fileInput = document.getElementById('fileInput') as HTMLInputElement | null;
 const uploadBtn = document.getElementById('uploadBtn') as HTMLButtonElement | null;
 
@@ -21,13 +21,14 @@ const uploader = createUploader({
     maxDelay: 10000,
     strategy: 'exponential',
   },
-  adapter: createHttpAdapter({
-    createTask: '/upload/init',
-    uploadChunk: '/upload/chunk',
-    completeTask: '/upload/complete',
-    getTaskStatus: '/upload/state',
-  }),
+adapter: createHttpAdapter({
+  createTask: 'http://localhost:4000/upload/init',
+  uploadChunk: 'http://localhost:4000/upload/chunk',
+  completeTask: 'http://localhost:4000/upload/complete',
+  getTaskStatus: 'http://localhost:4000/upload/state',
+}),
   persistence: createIndexedDbTaskPersistence(),
+  fingerprint: createWorkerFingerprintResolver(),
 });
 
 uploader.on('task:added', (payload) => {
@@ -56,6 +57,8 @@ uploadBtn.addEventListener('click', async () => {
 
   await uploader.addFiles(files);
   await uploader.startAll();
+  await uploader.restore({ autoResume: true });
 
+console.log('Restored tasks:', uploader.getTasks());
   console.log('Current tasks:', uploader.getTasks());
 });

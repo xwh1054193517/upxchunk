@@ -31,6 +31,7 @@ export interface UploadChunk {
 export interface UploadTask {
     id:string;
     file:File;
+    fingerprint:string;
     name:string;
     size:number;
     status:TaskStatus;
@@ -122,4 +123,55 @@ export interface CreateUploaderOptions {
 
     // 上传任务持久化接口
     persistence?:TaskPersistence;
+
+    // 文件指纹解析器
+    // 用于生成文件的唯一标识符
+    fingerprint?: FingerprintResolver;
 }
+
+
+export interface UploadEventMap {
+  'task:added': {
+    task: UploadTask;
+  };
+
+  'task:restored': {
+    task: UploadTask;
+  };
+
+  'task:status-change': {
+    taskId: string;
+    prev: TaskStatus;
+    next: TaskStatus;
+  };
+
+  'task:progress': {
+    taskId: string;
+    progress: number;
+    uploadBytes: number;
+  };
+
+  'task:error': {
+    taskId: string;
+    error: unknown;
+  };
+
+  'task:paused': {
+    taskId: string;
+  };
+
+  'task:canceled': {
+    taskId: string;
+  };
+
+  'chunk:error': {
+    taskId: string;
+    chunkIndex?: number;
+    error: unknown;
+    retries?: number;
+  };
+
+  'queue:idle': {};
+}
+
+export type FingerprintResolver = (file: File) => Promise<string>;

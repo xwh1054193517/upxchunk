@@ -1,9 +1,10 @@
 
-import type{
-    UploadChunk,
-    UploadTask,
-    UploadAdapter,
+import type {
+  UploadAdapter,
+  UploadChunk,
+  UploadTask,
 } from '@upxchunk/core';
+import { UpxchunkError } from '@upxchunk/core';
 
 export interface HttpAdapterOptions{
     createTask:string;
@@ -28,7 +29,10 @@ export function createHttpAdapter(options:HttpAdapterOptions): UploadAdapter{
                 }),
             }) 
             if(!res.ok){
-                throw new Error('create task failed');
+                throw new UpxchunkError(
+                    'CREATE_TASK_FAILED',
+                    'Failed to create remote task',
+                );
             }
             const data = await res.json()
             return data as {
@@ -55,7 +59,10 @@ export function createHttpAdapter(options:HttpAdapterOptions): UploadAdapter{
                 signal,
             })
              if (!res.ok) {
-                throw new Error(`Failed to upload chunk ${chunk.index}`);
+                throw new UpxchunkError(
+                    'UPLOAD_CHUNK_FAILED',
+                    `Failed to upload chunk ${chunk.index}`,
+                );
             }
 
             return res.json();
@@ -73,7 +80,10 @@ export function createHttpAdapter(options:HttpAdapterOptions): UploadAdapter{
                 }),
             })
              if (!res.ok) {
-                throw new Error(`Failed to complete task ${task.id}`);
+                throw new UpxchunkError(
+                    'COMPLETE_TASK_FAILED',
+                    'Failed to complete task',
+                );
             }
             return res.json();
         },
@@ -91,7 +101,10 @@ export function createHttpAdapter(options:HttpAdapterOptions): UploadAdapter{
 
            const res = await fetch(url.toString());
            if (!res.ok) {
-                throw new Error(`Failed to get task status ${task.id}`);
+               throw new UpxchunkError(
+                    'GET_REMOTE_STATE_FAILED',
+                    'Failed to fetch remote task state',
+                );
             }
             return res.json();
         },

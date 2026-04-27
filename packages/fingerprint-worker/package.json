@@ -1,0 +1,27 @@
+{
+  "name": "@upxchunk/fingerprint-worker",
+  "version": "0.1.0",
+  "description": "Web Worker based fingerprint resolver for upxchunk.",
+  "license": "MIT",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts && node copy-worker.mjs",
+    "dev": "tsup src/index.ts --format esm --dts --watch && node copy-worker.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@upxchunk/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

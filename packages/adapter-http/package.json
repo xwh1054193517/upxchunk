@@ -15,5 +15,8 @@
   },
   "dependencies": {
     "@upxchunk/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
